@@ -1,5 +1,5 @@
 # 3G (Gut, Grain, Greens) weight loss prediction
-This code is used in the paper "Data integration for prediction of weight loss in randomized controlled dietary trials". 
+This code is used in the paper "Data integration for prediction of weight loss in randomized controlled dietary trials" by Rikke L. Nielsen et al [1]. 
 
 The models here are random forest  binary classifiers. In order to run the program, one must first save all input and target data as pandas DataFrames or series and save them as a dict in a binary file using the Python package "pickle". Furthermore, the program is depended on all data being saved with the features as columns and samples as rows, where the sample IDs are of identical dtypes, e.g. all are floats. 
 
@@ -33,11 +33,19 @@ Above, the data set named "diet" is used as an example. The program has been imp
 
 The output of this program will be model performances, parameters and random forest Gini feature importances saved as binary pickled files (".model") per random state. Furthermore, this will save a ".features" file containing the names of the features used in the final model. 
 
-The model flow is depicted in the below figure. The features for the models either go directly or have feature selection applied either by prior knowledge using known biology or a data-driven forward selection of features. The models are random forest binary classifiers trained and tested using 50 times of 5-fold shuffle-split cross-validations. 
-![flow_chart](https://github.com/disease-data-intelligence/3G_weight_loss_prediction/blob/master/flow_chart.png)
+The model flow is depicted in the below figure is from [1]. The features for the models either go directly or have feature selection applied either by prior knowledge using known biology or a data-driven forward selection of features. The models are random forest binary classifiers trained and tested using 50 times of 5-fold shuffle-split cross-validations. 
+![flow_chart](flow_chart.png)
 
 
 ## Ensemble models
 A Jupyter notebook has been made showing how to score ensemble models based on the output files of the above main program. 
+
+
+## Reference
+[1] *Data integration for prediction of weight loss in randomized controlled dietary trials*
+Rikke Linnemann Nielsen<sup>\*</sup>, Marianne Helenius<sup>\*</sup>, Sara Garcia, Henrik M. Roager, Derya Aytan-Aktug, Lea Benedicte Skov Hansen, Mads Vendelbo Lind,  Josef K. Vogt, Marlene Danner Dalgaard, Martin I. Bahl,  Cecilia Bang Jensen, Rasa Muktupavela, Christina Warinner, Vincent Appel, Rikke Gøbel, Mette Kristensen, Hanne Frøkiær, Morten H. Sparholt, Anders F. Christensen, Henrik Vestergaard, Torben Hansen, Karsten Kristiansen,  Susanne Brix, Thomas Nordahl Petersen, Lotte Lauritzen<sup>\*\*</sup>, Tine Rask Licht<sup>\*\*</sup>, Oluf Pedersen<sup>\*\*</sup>, Ramneek Gupta<sup>\*\*</sup>
+
+\* These authors contributed equally
+\*\* Corresponding authors
 
 
